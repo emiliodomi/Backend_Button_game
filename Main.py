@@ -1,9 +1,6 @@
-from config.db import obtener_conexion
 
-try:
-    conexion = obtener_conexion()
-    if conexion.is_connected():
-        print("Conectado exitosamente a MySQL")
-        conexion.close()
-except Exception as error:
-    print("Error al conectar a MySQL:", error)
+
+from model.stats import check_players,insert_player,update_player
+#print(insert_player("Emilio"))
+print(update_player(1,10,4,250))
+print(check_players())
