@@ -1,8 +1,10 @@
 from model import score
+
 scored_points = score.score_points = 0
 
 def give_points(points_gived: int):
-   scored_points = score.score_points + points_gived
+   score.score_points += points_gived
+   scored_points = score.score_points
    print("points + ", scored_points)
    return scored_points
 
