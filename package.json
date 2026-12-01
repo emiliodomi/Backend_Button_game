@@ -1,0 +1,16 @@
+{
+  "name": "boton-game-event-driven",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:setup": "mysql -u root -proot < schema.sql"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mysql2": "^3.9.0",
+    "dotenv": "^16.4.5"
+  }
+}
