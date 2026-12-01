@@ -1,4 +1,4 @@
-from config.db import obtener_conexion
+from config.db import get_connection
 
 def check_players():
     connection = get_connection()
