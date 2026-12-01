@@ -11,6 +11,7 @@ def give_points(points_gived: int):
 def new_hig_score():
     if (scored_points > score.max_score):
         score.max_score = scored_points
+        print(update_player(1,10,4,250))
         print("new" + scored_points)
     return
     

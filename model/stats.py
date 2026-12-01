@@ -31,3 +31,13 @@ def update_player(player_id:int,orbs:int=0,streak:int=0,score:int=0,):
     cursor.close()
     conexion.close()
     return affected_rows
+
+def get_player_by_name(name: str):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor(dictionary=True)
+    query = "SELECT * FROM players WHERE name = %s"
+    cursor.execute(query, (name,))
+    player = cursor.fetchone()
+    cursor.close()
+    conexion.close()
+    return player
