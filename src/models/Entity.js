@@ -7,7 +7,7 @@ export class Entity {
 
   constructor(datos = {}) {
     if (new.target === Entity) {
-      throw new Error('Entity es una clase abstracta. Úsala como base con extends.');
+      throw new Error('Entity es una clase abstracta. Base extends.');
     }
     this.#id = datos.id || null;
     this.#nombre = datos.nombre || '';

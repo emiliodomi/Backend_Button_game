@@ -11,8 +11,8 @@ export class ScoreService {
 
   // CREATE
   async crear(nombre, puntos = 0) {
-    // Validación: nombre debe tener 1-4 caracteres
-    if (nombre.length < 1 || nombre.length > 4) {
+    // Validación: nombre debe tener 1-4 caracteres y ser string
+    if (typeof nombre !== 'string' || nombre.length < 1 || nombre.length > 4) {
       throw new Error('Nombre inválido: debe tener entre 1 y 4 caracteres');
     }
     const score = await Score.crear(nombre, puntos);

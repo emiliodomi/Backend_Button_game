@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Game - Presiona el Botón</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1>🎮 Button Game</h1>
+    
+    <div class="input-section">
+      <label for="nombre">Nombre (1-4 letras):</label>
+      <input type="text" id="nombre" maxlength="4" placeholder="Tú nombre">
+      <button id="btnGuardar">Guardar Puntuación</button>
+    </div>
+    
+    <div class="score-section">
+      <h2>🏆 Top 10 Puntuaciones</h2>
+      <div id="top10">Cargando...</div>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>

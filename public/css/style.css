@@ -1,0 +1,150 @@
+/* Button Game - Estilos Visuales */
+
+:root {
+  --primary: #e74c3c;
+  --primary-dark: #c0392b;
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --text: #2c3e50;
+  --success: #27ae60;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.game-container {
+  background: var(--card);
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  color: var(--text);
+  margin-bottom: 10px;
+  font-size: 2.2rem;
+}
+
+.p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+.input-section {
+  margin-bottom: 30px;
+}
+
+.input-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.input-section input {
+  width: 100%;
+  padding: 12px 20px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.input-section input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.btnGuardar {
+  width: 100%;
+  padding: 12px 24px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.btnGuardar:hover {
+  background: var(--primary-dark);
+}
+
+.btnGuardar:active {
+  transform: scale(0.98);
+}
+
+.score-section {
+  background: #f0f0f0;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.score-section h2 {
+  color: var(--text);
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+#top10 {
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.top-entry {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.top-entry span:first-child {
+  font-weight: bold;
+}
+
+.top-entry span:last-child {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.no-scores {
+  color: #666;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Scrollbar */
+#top10::-webkit-scrollbar {
+  width: 6px;
+}
+
+#top10::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
