@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Atrapa monedas</title>
+<title>Catch coins and avoid arrows</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{
@@ -14,42 +14,42 @@
   }
   h1{color:#fff;margin-bottom:12px;font-size:2rem;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}
 
-  /* Contenedor principal: nombre | canvas | tabla */
-  #contenedor{
+  /* Main container: player | canvas | table */
+  #container{
     display:flex;gap:24px;align-items:flex-start;margin-top:10px
   }
 
-  /* Columna izquierda: nombre + empezar */
-  #col-izq{
+  /* Left column: player name + start */
+  #left-col{
     background:rgba(255,255,255,0.2);padding:20px;border-radius:14px;
     backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.4);
     text-align:center;min-width:210px
   }
-  #col-izq h2{color:#ffd700;margin-bottom:12px;font-size:1.4rem;text-shadow:1px 1px 2px rgba(0,0,0,0.3)}
-  #inp-nombre{
+  #left-col h2{color:#ffd700;margin-bottom:12px;font-size:1.4rem;text-shadow:1px 1px 2px rgba(0,0,0,0.3)}
+  #name-input{
     width:120px;padding:10px;font-size:1.6rem;text-align:center;
     text-transform:uppercase;border:2px solid #fff;border-radius:8px;
     margin-bottom:14px;letter-spacing:5px;font-weight:bold;background:transparent;color:#fff
   }
-  #inp-nombre:focus{outline:2px solid #4cc9f0}
-  #btn-empezar{
+  #name-input:focus{outline:2px solid #4cc9f0}
+  #start-btn{
     background:#4cc9f0;border:none;padding:10px 24px;border-radius:8px;
     font-weight:bold;cursor:pointer;width:100%
   }
-  #btn-empezar:disabled{background:#ccc;color:#888;cursor:not-allowed}
+  #start-btn:disabled{background:#ccc;color:#888;cursor:not-allowed}
 
   canvas{
     background:#fff;border:6px solid #fff;border-radius:14px;
     box-shadow:0 18px 40px rgba(0,0,0,0.3);display:block
   }
 
-  /* Columna derecha: tabla + borrar */
-  #col-der{
+  /* Right column: table + clear button */
+  #right-col{
     background:rgba(255,255,255,0.2);padding:18px;border-radius:14px;
     backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.4);
     min-width:220px
   }
-  #col-der h3{color:#ffd700;text-align:center;margin-bottom:12px;font-size:1.3rem}
+  #right-col h3{color:#ffd700;text-align:center;margin-bottom:12px;font-size:1.3rem}
   #top{list-style:none;padding:0;margin:0}
   #top li{
     background:rgba(0,0,0,0.15);padding:7px 10px;margin-bottom:7px;
@@ -57,192 +57,193 @@
     display:flex;justify-content:space-between
   }
   #top li:nth-child(1){background:rgba(255,215,0,0.35);color:#000;font-weight:bold}
-  #btn-borrar{
+  #clear-btn{
     background:#ff6b6b;border:none;padding:8px 16px;border-radius:8px;
     font-weight:bold;cursor:pointer;width:100%;margin-top:12px;color:#fff
   }
-  #btn-borrar:hover{background:#e04a4a}
+  #clear-btn:hover{background:#e04a4a}
 
-  /* Puntaje superior */
+  /* Score at top */
   #hud{margin-top:12px;text-align:center;color:#fff}
-  #puntos{
+  #score{
     font-size:3rem;font-weight:bold;color:#ffd700;
     text-shadow:0 0 14px rgba(255,215,0,0.9),2px 2px 4px rgba(0,0,0,0.4)
   }
-  .instrucciones{margin-top:6px;color:#fff;font-size:14px;text-shadow:1px 1px 2px rgba(0,0,0,0.3)}
+  .instructions{margin-top:6px;color:#fff;font-size:14px;text-shadow:1px 1px 2px rgba(0,0,0,0.3)}
 </style>
 </head>
 <body>
 
-<h1>Atrapa monedas y evita flechas</h1>
+<h1>Catch coins and avoid arrows</h1>
 
-<div id="contenedor">
-  <div id="col-izq">
-    <h2>Jugador</h2>
-    <input type="text" id="inp-nombre" maxlength="4" placeholder="----" autocomplete="off">
-    <button id="btn-empezar" disabled>Empezar</button>
+<div id="container">
+  <div id="left-col">
+    <h2>Player</h2>
+    <input type="text" id="name-input" maxlength="4" placeholder="----" autocomplete="off">
+    <button id="start-btn" disabled>Start</button>
   </div>
 
-  <canvas id="lienzo" width="600" height="500"></canvas>
+  <canvas id="canvas" width="600" height="500"></canvas>
 
-  <div id="col-der">
-    <h3>🏆 Mejores 10</h3>
+  <div id="right-col">
+    <h3>🏆 Top 10</h3>
     <ol id="top"></ol>
-    <button id="btn-borrar">Borrar todo</button>
+    <button id="clear-btn">Clear all</button>
   </div>
 </div>
 
 <div id="hud">
-  <span style="font-weight:bold;color:#fff;">Puntos: </span>
-  <span id="puntos">0</span>
+  <span style="font-weight:bold;color:#fff;">Score: </span>
+  <span id="score">0</span>
 </div>
-<div class="instrucciones">Flechas para mover</div>
+<div class="instructions">Arrow keys to move</div>
 
 <script>
-const canvas = document.getElementById('lienzo');
+const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 
-let estado = 'menu';      // 'menu' o 'jugando'
-let puntos = 0;
-let nombre = '';
+let state = 'menu';      // 'menu' or 'playing'
+let score = 0;
+let playerName = '';
 let frames = 0;
 
-const jugador = { x: 300, y: 400, r: 20, vx: 0, vy: 0, color: '#4ecdc4' };
-const velocidad = 6;
-let monedas = [];
-let flechas = [];
+const player = { x: 300, y: 400, r: 20, vx: 0, vy: 0, color: '#4ecdc4' };
+const speed = 6;
+let coins = [];
+let arrows = [];
 
-const elPuntos = document.getElementById('puntos');
+const elScore = document.getElementById('score');
 const elTop = document.getElementById('top');
-const inpNombre = document.getElementById('inp-nombre');
-const btnEmpezar = document.getElementById('btn-empezar');
+const nameInput = document.getElementById('name-input');
+const startBtn = document.getElementById('start-btn');
 
-// Habilitar empezar solo si hay nombre valido (1 a 4 caracteres)
-inpNombre.oninput = () => {
-  inpNombre.value = inpNombre.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
-  btnEmpezar.disabled = !(inpNombre.value.length >= 1 && inpNombre.value.length <= 4);
+// Enable start only if name is valid (1 to 4 characters)
+nameInput.oninput = () => {
+  nameInput.value = nameInput.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  startBtn.disabled = !(nameInput.value.length >= 1 && nameInput.value.length <= 4);
 };
 
-async function iniciar() {
-  const n = inpNombre.value.trim().toUpperCase();
+async function startGame() {
+  const n = nameInput.value.trim().toUpperCase();
   if (n.length < 1 || n.length > 4) return;
-  nombre = n;
-  estado = 'jugando';
-  puntos = 0;
+  playerName = n;
+  state = 'playing';
+  score = 0;
   frames = 0;
-  jugador.x = 300; jugador.y = 400; jugador.vx = 0; jugador.vy = 0;
-  monedas = []; flechas = [];
-  elPuntos.textContent = '0';
-  cargarTop();
-  bucle();
+  player.x = 300; player.y = 400; player.vx = 0; player.vy = 0;
+  coins = []; arrows = [];
+  elScore.textContent = '0';
+  loadTop();
+  gameLoop();
 }
-btnEmpezar.onclick = iniciar;
 
-async function finJuego() {
-  estado = 'menu';
-  // Guardar automaticamente en la base de datos
+startBtn.onclick = startGame;
+
+async function gameOver() {
+  state = 'menu';
+  // Save automatically to database
   await fetch('/api/save', {
     method:'POST',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({nombre:nombre,puntos:puntos})
+    body:JSON.stringify({name:playerName,score:score})
   });
-  cargarTop();
+  loadTop();
 }
 
-function cargarTop() {
+function loadTop() {
   fetch('/api/top10').then(r=>r.json()).then(d=>{
     elTop.innerHTML='';
-    (d.top||[]).forEach((j,i)=>{
+    (d.top||[]).forEach((p,i)=>{
       const li=document.createElement('li');
-      li.innerHTML='<span>'+(i+1)+'. '+j.nombre+'</span><span>'+j.puntos+'</span>';
+      li.innerHTML='<span>'+(i+1)+'. '+p.name+'</span><span>'+p.score+'</span>';
       elTop.appendChild(li);
     });
   });
 }
 
-document.getElementById('btn-borrar').onclick = async () => {
-  if(!confirm('¿Borrar todos los registros?')) return;
-  await fetch('/api/borrar',{method:'POST'});
-  cargarTop();
+document.getElementById('clear-btn').onclick = async () => {
+  if(!confirm('Delete all records?')) return;
+  await fetch('/api/clear',{method:'POST'});
+  loadTop();
 };
 
 window.onkeydown=(e)=>{
-  if(estado!=='jugando') return;
-  if(e.key==='ArrowLeft')  jugador.vx=-velocidad;
-  if(e.key==='ArrowRight') jugador.vx=velocidad;
-  if(e.key==='ArrowUp')    jugador.vy=-velocidad;
-  if(e.key==='ArrowDown')  jugador.vy=velocidad;
+  if(state!=='playing') return;
+  if(e.key==='ArrowLeft')  player.vx=-speed;
+  if(e.key==='ArrowRight') player.vx=speed;
+  if(e.key==='ArrowUp')    player.vy=-speed;
+  if(e.key==='ArrowDown')  player.vy=speed;
 };
 window.onkeyup=(e)=>{
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight') jugador.vx=0;
-  if(e.key==='ArrowUp'||e.key==='ArrowDown') jugador.vy=0;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight') player.vx=0;
+  if(e.key==='ArrowUp'||e.key==='ArrowDown') player.vy=0;
 };
 
-function generarMoneda(){
-  monedas.push({x:Math.random()*(canvas.width-40)+20,y:-20,r:10,v:2+Math.random()*2,a:true});
+function spawnCoin(){
+  coins.push({x:Math.random()*(canvas.width-40)+20,y:-20,r:10,v:2+Math.random()*2,a:true});
 }
-function generarFlecha(){
-  flechas.push({x:Math.random()*(canvas.width-40)+20,y:-35,w:20,h:30,v:3+Math.random()*3,a:true});
+function spawnArrow(){
+  arrows.push({x:Math.random()*(canvas.width-40)+20,y:-35,w:20,h:30,v:3+Math.random()*3,a:true});
 }
 
-function actualizar(){
-  if(estado!=='jugando') return;
-  jugador.x+=jugador.vx; jugador.y+=jugador.vy;
-  if(jugador.x<jugador.r) jugador.x=jugador.r;
-  if(jugador.x>canvas.width-jugador.r) jugador.x=canvas.width-jugador.r;
-  if(jugador.y<jugador.r) jugador.y=jugador.r;
-  if(jugador.y>canvas.height-jugador.r) jugador.y=canvas.height-jugador.r;
+function update(){
+  if(state!=='playing') return;
+  player.x+=player.vx; player.y+=player.vy;
+  if(player.x<player.r) player.x=player.r;
+  if(player.x>canvas.width-player.r) player.x=canvas.width-player.r;
+  if(player.y<player.r) player.y=player.r;
+  if(player.y>canvas.height-player.r) player.y=canvas.height-player.r;
 
   frames++;
-  if(frames%35===0) generarMoneda();
-  for(let m of monedas){
-    if(!m.a) continue;
-    m.y+=m.v;
-    const dx=jugador.x-m.x,dy=jugador.y-m.y;
-    if(dx*dx+dy*dy<(jugador.r+m.r)*(jugador.r+m.r)){m.a=false;puntos++;elPuntos.textContent=puntos;}
-    if(m.y>canvas.height) m.a=false;
+  if(frames%35===0) spawnCoin();
+  for(let c of coins){
+    if(!c.a) continue;
+    c.y+=c.v;
+    const dx=player.x-c.x,dy=player.y-c.y;
+    if(dx*dx+dy*dy<(player.r+c.r)*(player.r+c.r)){c.a=false;score++;elScore.textContent=score;}
+    if(c.y>canvas.height) c.a=false;
   }
-  monedas=monedas.filter(m=>m.a);
+  coins=coins.filter(c=>c.a);
 
-  if(frames%110===0) generarFlecha();
-  for(let f of flechas){
-    if(!f.a) continue;
-    f.y+=f.v;
-    const cx=Math.max(f.x,Math.min(jugador.x,f.x+f.w));
-    const cy=Math.max(f.y,Math.min(jugador.y,f.y+f.h));
-    const dx=jugador.x-cx,dy=jugador.y-cy;
-    if(dx*dx+dy*dy<jugador.r*jugador.r){finJuego();return;}
-    if(f.y>canvas.height) f.a=false;
+  if(frames%110===0) spawnArrow();
+  for(let a of arrows){
+    if(!a.a) continue;
+    a.y+=a.v;
+    const cx=Math.max(a.x,Math.min(player.x,a.x+a.w));
+    const cy=Math.max(a.y,Math.min(player.y,a.y+a.h));
+    const dx=player.x-cx,dy=player.y-cy;
+    if(dx*dx+dy*dy<player.r*player.r){gameOver();return;}
+    if(a.y>canvas.height) a.a=false;
   }
-  flechas=flechas.filter(f=>f.a);
+  arrows=arrows.filter(a=>a.a);
 }
 
-function dibujar(){
+function draw(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.beginPath();ctx.arc(jugador.x,jugador.y,jugador.r,0,Math.PI*2);
-  ctx.fillStyle=jugador.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+  ctx.beginPath();ctx.arc(player.x,player.y,player.r,0,Math.PI*2);
+  ctx.fillStyle=player.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
 
-  for(let m of monedas){
-    if(!m.a) continue;
-    ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,Math.PI*2);
+  for(let c of coins){
+    if(!c.a) continue;
+    ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
     ctx.fillStyle='#ffd700';ctx.fill();ctx.strokeStyle='#daa520';ctx.lineWidth=2;ctx.stroke();
   }
-  for(let f of flechas){
-    if(!f.a) continue;
+  for(let a of arrows){
+    if(!a.a) continue;
     ctx.fillStyle='#ff4444';
-    ctx.beginPath();ctx.moveTo(f.x+f.w/2,f.y);ctx.lineTo(f.x,f.y+f.h);ctx.lineTo(f.x+f.w,f.y+f.h);ctx.closePath();
+    ctx.beginPath();ctx.moveTo(a.x+a.w/2,a.y);ctx.lineTo(a.x,a.y+a.h);ctx.lineTo(a.x+a.w,a.y+a.h);ctx.closePath();
     ctx.fill();ctx.strokeStyle='#8b0000';ctx.lineWidth=2;ctx.stroke();
   }
 }
 
-function bucle(){
-  actualizar();
-  dibujar();
-  if(estado==='jugando') requestAnimationFrame(bucle);
+function loop(){
+  update();
+  draw();
+  if(state==='playing') requestAnimationFrame(loop);
 }
 
-cargarTop();
-bucle();
+loadTop();
+loop();
 </script>
 </body>
 </html>
