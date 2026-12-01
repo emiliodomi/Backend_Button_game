@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Node.js
+node_modules/
+logs/
+
+# OS / IDE
+.DS_Store
+.vscode/
