@@ -1,12 +1,15 @@
-import model.score
-int scoredPoints = null
+from model import score
+scored_points = score.score_points = 0
 
-def give_points(points_gived int):
-   scored_points =  model.score.score_points + points_gived
+def give_points(points_gived: int):
+   scored_points = score.score_points + points_gived
+   print("points + ", scored_points)
    return scored_points
 
 def new_hig_score():
-    if (scored_points > model.score.max_score){
-        model.score.max_score = scored_points
-    }
-   return
+    if (scored_points > score.max_score):
+        score.max_score = scored_points
+        print("new" + scored_points)
+    return
+    
+   
