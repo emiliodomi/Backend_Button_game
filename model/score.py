@@ -1,2 +1,2 @@
-score_points = 0
-max_score = 0
+score_points: int
+max_score: int
